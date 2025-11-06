@@ -1,0 +1,54 @@
+_schema-version: 3.3.0
+ID: MUN_DSM
+version: 1.0.0
+description: "A simple CAP project."
+parameters:
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+modules:
+  - name: MUN_DSM-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      instances: 1
+      memory : 100M
+      buildpack: nodejs_buildpack
+    build-parameters:
+      builder: npm-ci
+    provides:
+      - name: srv-api # required by consumers of CAP services (e.g. approuter)
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: MUN_DSM-auth
+      - name: MUN_DSM-db
+
+  - name: MUN_DSM-db-deployer
+    type: hdb
+    path: db
+    parameters:
+      buildpack: nodejs_buildpack
+      memory : 100M
+    requires:
+      - name: MUN_DSM-db
+
+resources:
+  - name: MUN_DSM-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: MUN_DSM_DEV_Test
+        tenant-mode: dedicated
+  - name: MUN_DSM-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
