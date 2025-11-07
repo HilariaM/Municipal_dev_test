@@ -10,7 +10,7 @@
   ],
   "SAP HANA Project Explorer.bind.confirm existing service": false,
   "SAP HANA Project Explorer.bind.confirm automatic undeployment": false,
-  "SAP HANA Database Artifacts.lastSelectedTargetPath": "/home/user/projects/MUN_DSM/db/src/Procedures",
+  "SAP HANA Database Artifacts.lastSelectedTargetPath": "/home/user/projects/MUN_DSM/db/src/Sequences",
   "SAP HANA SQLScript LSP.URL": "https://cf-ca10.cf.hana-tooling.ingress.orchestration.prod-ca10.hanacloud.ondemand.com/hrtt-service",
   "SAP HANA SQLScript LSP.XsAdvancedHrttServiceUrl": ""
 }

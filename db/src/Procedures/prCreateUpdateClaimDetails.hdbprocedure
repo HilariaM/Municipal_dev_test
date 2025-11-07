@@ -1,0 +1,44 @@
+PROCEDURE "prCreateUpdateClaimDetails"( 
+    IN CLMID INTEGER ,		            -- Unique Id of Claim Details    
+    IN CLMTY SMALLINT,		            -- Claim Type
+    IN EMPNM NVARCHAR(250),	            -- Employee Name
+    IN EMPID NVARCHAR(30),	            -- Employee Id
+    IN DEPNM NVARCHAR(100),	            -- Department
+    IN POSIT NVARCHAR(300),	            -- Position
+    IN MGRID NVARCHAR(100),	            -- Manager Id
+    IN EMPML NVARCHAR(250),	            -- Email Address    
+    IN CLMST SMALLINT,		            -- Claim Status
+    IN ISAVE NVARCHAR(1),	            -- Is Saved flag? 1=Save & 0=Submitted 
+    IN DRFNM NVARCHAR(150),	            -- Draft Name    
+    
+    OUT OCLMID INTEGER                  -- OUTPUT Parameter
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   --DEFAULT SCHEMA <default_schema_name>
+   AS
+BEGIN
+    DECLARE COLUMN_ID INTEGER;
+    DECLARE QU NVARCHAR(150);
+    DECLARE SEQ NVARCHAR(100);
+
+    IF :CLMID = 0 THEN
+        
+        INSERT INTO DSM_CLMDT (CLMTY,EMPNM,EMPID,DEPNM,POSIT,MGRID,EMPML,CLMST,ISAVE,DRFNM,ISDEL,CRTBY,CRTDT,CRTTM) 
+            VALUES(CLMTY,EMPNM,EMPID,DEPNM,POSIT,MGRID,EMPML,CLMST,ISAVE,DRFNM,'0',SESSION_CONTEXT('APPLICATIONUSER'),CURRENT_DATE,CURRENT_TIME);
+        
+        -- SELECT '"_SYS_SEQUENCE_'|| COLUMN_ID||'_#0_#"' INTO SEQ FROM TABLE_COLUMNS WHERE TABLE_NAME='DSM_T_CLMDT' AND COLUMN_NAME='CLMID';
+        -- QU :='select '||SEQ||'.CURRVAL FROM DUMMY';
+        -- EXECUTE IMMEDIATE QU INTO OCLMID;
+
+    ELSE
+        
+        UPDATE DSM_CLMDT SET CLMTY=:CLMTY,EMPNM=:EMPNM,EMPID=:EMPID,DEPNM=:DEPNM,POSIT=:POSIT,MGRID=:MGRID,EMPML=:EMPML,CLMST=:CLMST,ISAVE=:ISAVE,
+            CHNBY=SESSION_CONTEXT('APPLICATIONUSER'),CHNDT=CURRENT_DATE,CHNTM=CURRENT_TIME
+            WHERE CLMID=:CLMID ;
+
+        OCLMID:=:CLMID;    
+
+    END IF; 
+
+END

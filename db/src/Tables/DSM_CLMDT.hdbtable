@@ -1,0 +1,23 @@
+COLUMN TABLE DSM_CLMDT (
+    CLMID INTEGER  GENERATED ALWAYS AS IDENTITY (START WITH 1 INCREMENT BY 1) COMMENT 'Unique Id of Claim Details',
+    CLMTY SMALLINT  COMMENT 'Claim Type',
+    CLMNM NVARCHAR(50) COMMENT 'Claim id in CLM-year-001 format',
+    EMPNM NVARCHAR(250) COMMENT 'Reported By Name',
+    EMPID NVARCHAR(30) COMMENT 'Reported By Employee Id', 
+    DEPNM NVARCHAR(100) COMMENT 'Department',
+    POSIT NVARCHAR(300) COMMENT 'Position', 
+    MGRID NVARCHAR(100) COMMENT 'Manager', 
+    EMPML NVARCHAR(250) COMMENT 'Email Address', 
+    CLMST SMALLINT  COMMENT 'Claim Status', 
+    ISAVE NVARCHAR(1) COMMENT 'Is Saved flag? 1=Save & 0=Submitted',
+    DRFNM NVARCHAR(150) COMMENT 'Draft Name', 
+    ATTFP NVARCHAR(50) COMMENT 'Attachment folder path', 
+    ISDEL NVARCHAR(1) COMMENT 'Is Deleted Flag (1=True/0=False)', 
+    CRTBY NVARCHAR(30) COMMENT 'Created By ',
+    CRTDT DATE  COMMENT 'Created Date', 
+    CRTTM TIME  COMMENT 'Created Time', 
+    CHNBY NVARCHAR(30) COMMENT 'Changed By', 
+    CHNDT DATE  COMMENT 'Changed Date',
+    CHNTM TIME COMMENT 'Changed Time',
+    PRIMARY KEY (CLMID)
+);

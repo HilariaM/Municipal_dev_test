@@ -1,13 +1,29 @@
 PROCEDURE "prCreateUpdateNotes"( 
-    IN Fieldname  Field datatype & size,
-    OUT Fieldname Field datatype & size  
+    IN	NOTID	INTEGER,         -- Unique Id 
+    IN	CLMID	INTEGER,		 -- Claim Id
+    IN	NTDES	CLOB,		     -- Notes Description
+    OUT ONOTID  INTEGER          -- Out Parameter
 )
    LANGUAGE SQLSCRIPT
    SQL SECURITY INVOKER
    --DEFAULT SCHEMA <default_schema_name>
-   READS SQL DATA AS
+   AS
 BEGIN
-   /*************************************
-       Write your procedure logic
-   *************************************/
+    DECLARE COLUMN_ID INTEGER;
+    DECLARE QU NVARCHAR(150);
+    DECLARE SEQ NVARCHAR(100);
+
+    IF :NOTID = 0 THEN
+        
+        INSERT INTO DSM_NOTES (CLMID,NTDES,ISDEL,CRTBY,CRTDT,CRTTM) VALUES(CLMID,NTDES,'0',SESSION_CONTEXT('APPLICATIONUSER'),CURRENT_DATE,CURRENT_TIME);
+
+    ELSE
+        
+        UPDATE DSM_NOTES SET NTDES=:NTDES,CHNBY=SESSION_CONTEXT('APPLICATIONUSER'),CHNDT=CURRENT_DATE,CHNTM=CURRENT_TIME
+            WHERE NOTID=:NOTID AND CLMID=:CLMID ;
+
+        ONOTID:=:NOTID;    
+
+    END IF; 
+
 END
